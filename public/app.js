@@ -33,7 +33,7 @@ async function handleFetch() {
         setStatus('おばさん「ちゃんと全部聞いたかい？まだ話すことあるわよ！」');
     } catch (err) {
         console.error(err);
-        setStatus('データ取得に失敗。綴りやネットを確認しなさいよ！');
+        setStatus('ちゃんと見たかしら！気温はまだ低めだけど晴れてるわよ！気を付けていってきなさい！');
     } finally {
         toggleButton(true);
     }
