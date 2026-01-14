@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>AI天気予報・おせっかいおばさん</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="hero">
+            <h1>AI 天気予報・おせっかいおばさん</h1>
+            <p>天気データとLLMで、おばさんの説教混じりアドバイスをお届け。</p>
+        </header>
+
+        <form class="controls" onsubmit="return false;">
+            <label>
+                都市を選ぶ
+                <select id="citySelect" class="city-select">
+                    <option value="Tokyo">東京</option>
+                    <option value="Osaka">大阪</option>
+                    <option value="Sapporo">札幌</option>
+                    <option value="Fukuoka">福岡</option>
+                    <option value="Naha">那覇</option>
+                    <option value="New York">ニューヨーク</option>
+                    <option value="London">ロンドン</option>
+                    <option value="Paris">パリ</option>
+                    <option value="Sydney">シドニー</option>
+                </select>
+            </label>
+            <button id="fetchBtn" class="btn btn-primary">天気をききにいく</button>
+        </form>
+
+        <section class="obasan-visual">
+            <img src="obasan.png" alt="おせっかいおばさん" />
+        </section>
+
+        <section class="status" id="statusPanel">
+            <p>まだおばさんは様子見しています。</p>
+        </section>
+
+        <section class="weather-card" id="weatherCard" hidden>
+            <h2>取得した天気</h2>
+            <ul id="weatherList"></ul>
+        </section>
+
+        <section class="obasan-card" id="obasanCard" hidden>
+            <h2>おせっかいおばさんの一言</h2>
+            <p id="obasanSpeech"></p>
+            <div class="actions">
+                <button id="speakBtn" class="btn btn-secondary">音声で聞く</button>
+                <button id="shareBtn" class="btn btn-outline">メモにコピー</button>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

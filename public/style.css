@@ -1,197 +1,51 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ...existing code... */
+:root {
+    font-family: 'Segoe UI','Yu Gothic',sans-serif;
+    color: #1d1d1d;
+    background: #f4f4fb;
 }
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-}
-
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 20px 30px;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.header h1 {
-    color: #4a5568;
-    font-size: 2rem;
-    font-weight: 700;
-}
-
-.settings-icon {
-    font-size: 1.5rem;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
-    transition: background-color 0.3s ease;
-}
-
-.settings-icon:hover {
-    background-color: rgba(0, 0, 0, 0.1);
-}
-
-.accordion {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 15px;
-    margin-bottom: 20px;
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.3s ease;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.accordion.open {
-    max-height: 800px;
-}
-
-.accordion-content {
-    padding: 30px;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #4a5568;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    font-size: 16px;
-    transition: border-color 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #667eea;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.form-row {
-    display: flex;
-    gap: 20px;
-    align-items: flex-end;
-}
-
-.form-row .form-group {
+body { margin:0; background:linear-gradient(135deg,#f8e1ec,#e1f1ff); min-height:100vh; }
+.app-shell { max-width:580px; margin:0 auto; padding:32px 20px 60px; }
+.hero { text-align:center; background:white; border-radius:20px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,0.08); }
+.controls { margin-top:24px; display:flex; gap:12px; align-items:flex-end; }
+.controls label {
     flex: 1;
-}
-
-.btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
+    font-weight: 700;
     font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #333;
 }
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-}
-
-.btn:active {
-    transform: translateY(0);
-}
-
-.quiz-container {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    margin-bottom: 20px;
-}
-
-.status {
-    text-align: center;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 8px;
-    font-weight: 600;
-    margin-top: 20px;
-}
-
-.loading {
-    display: none;
-    text-align: center;
-    padding: 20px;
+input { width:100%; margin-top:6px; padding:12px 14px; border:2px solid #ddd; border-radius:14px; font-size:15px; }
+.btn { border:none; border-radius:14px; padding:14px 20px; font-size:15px; font-weight:600; cursor:pointer; transition:.2s; }
+.btn-primary { background:#f35c93; color:white; box-shadow:0 8px 20px rgba(243,92,147,.3); }
+.btn-secondary { background:#fff7d6; color:#b85b00; }
+.btn-outline { border:2px solid #f35c93; background:transparent; color:#f35c93; }
+.status,.weather-card,.obasan-card { margin-top:28px; background:white; border-radius:20px; padding:24px; box-shadow:0 15px 35px rgba(0,0,0,0.08); }
+.status p { margin:0; font-size:15px; color:#666; }
+.weather-card h2,.obasan-card h2 { margin-top:0; color:#f35c93; }
+#weatherList { list-style:none; padding:0; margin:16px 0 0; }
+#weatherList li { padding:10px 0; border-bottom:1px solid #f4f4f4; font-size:15px; }
+#weatherList li:last-child { border:none; }
+#obasanSpeech { font-size:17px; line-height:1.7; white-space:pre-line; }
+.actions { display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; }
+.city-select {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px 18px;
+    border: 3px solid #f35c93;
+    border-radius: 18px;
     font-size: 18px;
     font-weight: 600;
-    color: #667eea;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 8px;
-    margin-top: 20px;
+    background: #fff;
+    color: #333;
 }
-
-.loading.show {
-    display: block;
+.obasan-visual {
+    margin-top: 24px;
+    text-align: center;
 }
-
-@media (max-width: 768px) {
-    .container {
-        padding: 10px;
-    }
-    
-    .header {
-        padding: 15px 20px;
-    }
-    
-    .header h1 {
-        font-size: 1.5rem;
-    }
-    
-    .accordion-content {
-        padding: 20px;
-    }
-    
-    .quiz-container {
-        padding: 20px;
-    }
-    
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
+.obasan-visual img {
+    width: 220px;
+    max-width: 70%;
+    border-radius: 50%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
 }
+@media (max-width:520px){ .controls{flex-direction:column; align-items:stretch;} .btn{width:100%;} }
